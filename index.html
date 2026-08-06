@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="siteTitle">Qudsiwood | سينما القدسي</title>
+  
+  <!-- SEO & OpenGraph Meta Tags -->
+  <meta name="description" content="Qudsiwood - منصة سينمائية راقية بلمسة شرقية أصيلة تأسست على يد المهندس محمد شكري القدسي لتقديم أفضل الأفلام والمسلسلات والوثائقيات والأنمي بأعلى جودة 4K.">
+  <meta name="keywords" content="Qudsiwood, سينما القدسي, أفلام 2026, مسلسلات, أنمي, بث مباشر, محمد شكري القدسي">
+  <meta name="author" content="Eng. Mohammed Shukri Ahmed Abdullah Al-Qudsi">
+  <meta property="og:title" content="Qudsiwood | سينما القدسي">
+  <meta property="og:description" content="وجهتك الأولى لعشاق الفن السابع - تجربة سينمائية متكاملة تجمع بين الأصالة والحداثة.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og_banner.jpg">
+  
+  <!-- Favicon & PWA Icons -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎞️</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#07080b">
+
+  <!-- Font Awesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/player.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+
+  <!-- Schema.org JSON-LD Microdata -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Qudsiwood",
+    "alternateName": "سينما القدسي",
+    "url": "https://qudsiwood.com",
+    "creator": {
+      "@type": "Person",
+      "name": "Eng. Mohammed Shukri Ahmed Abdullah Al-Qudsi"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar" id="main-navbar">
+    <div class="container navbar-inner">
+      <!-- Logo Branding -->
+      <a href="#" class="brand-logo" onclick="QudsiwoodApp.renderView('home')">
+        <span class="logo-icon">🎞️</span>
+        <span>
+          <span class="gold-gradient-text" style="font-weight:900;">QUDSIWOOD</span>
+          <span style="font-size: 0.75rem; display:block; color: var(--gold-light); font-weight:400;">سينما القدسي</span>
+        </span>
+      </a>
+
+      <!-- Primary Navigation Links -->
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="#" class="nav-link active" data-view="home" onclick="QudsiwoodApp.renderView('home')" data-i18n="home">الرئيسية</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" data-view="movies" onclick="QudsiwoodApp.renderView('movies')" data-i18n="movies">الأفلام</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" data-view="tv" onclick="QudsiwoodApp.renderView('tv')" data-i18n="tvShows">المسلسلات</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" data-view="anime" onclick="QudsiwoodApp.renderView('anime')" data-i18n="anime">الأنمي</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" data-view="doc" onclick="QudsiwoodApp.renderView('doc')" data-i18n="docs">الوثائقيات</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" data-view="program" onclick="QudsiwoodApp.renderView('program')" data-i18n="programs">البرامج</a></li>
+      </ul>
+
+      <!-- Right Action Controls -->
+      <div class="nav-actions">
+        <!-- AI Smart Search Button -->
+        <button class="icon-btn" title="بحث بالذكاء الاصطناعي" onclick="QudsiwoodApp.openSearch()">
+          <i class="fas fa-search"></i>
+        </button>
+
+        <!-- Favorites Button -->
+        <button class="icon-btn" title="المفضلة" onclick="QudsiwoodApp.renderView('favorites')">
+          <i class="fas fa-heart"></i>
+        </button>
+
+        <!-- Watch Later -->
+        <button class="icon-btn" title="المشاهدة لاحقاً" onclick="QudsiwoodApp.renderView('watchLater')">
+          <i class="fas fa-bookmark"></i>
+        </button>
+
+        <!-- Admin Dashboard Quick Button -->
+        <button class="icon-btn" title="لوحة التحكم" onclick="QudsiwoodApp.renderView('admin')" style="color: var(--gold-primary); border-color: var(--border-glow);">
+          <i class="fas fa-user-shield"></i>
+        </button>
+
+        <!-- Language Switcher -->
+        <button class="outline-btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="QudsiwoodApp.toggleLanguage()">
+          <i class="fas fa-globe"></i> <span id="current-lang-text">EN</span>
+        </button>
+
+        <!-- User Profile Menu -->
+        <div class="user-avatar-btn" onclick="QudsiwoodApp.renderView('pricing')">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" class="avatar-img" alt="م. محمد القدسي">
+          <span style="font-weight: 700; font-size: 0.85rem; color: var(--gold-primary);">VIP</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Router Canvas Container -->
+  <main id="app-main-content">
+    <!-- Rendered dynamically by app.js -->
+  </main>
+
+  <!-- Footer Component -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Description -->
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">
+            <span class="logo-icon">🎞️</span>
+            <span class="gold-gradient-text" style="font-weight:900; font-size: 1.5rem;">QUDSIWOOD</span>
+          </a>
+          <p data-i18n="siteSubTitle">
+            Qudsiwood - منصة سينمائية راقية بلمسة شرقية أصيلة، تأسست على يد المهندس محمد شكري القدسي لتكون وجهتك الأولى لعشاق الفن السابع.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-heading">تصفح السينما</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="QudsiwoodApp.renderView('movies')">الأفلام العالمية</a></li>
+            <li><a href="#" onclick="QudsiwoodApp.renderView('tv')">المسلسلات الحصرية</a></li>
+            <li><a href="#" onclick="QudsiwoodApp.renderView('anime')">عالم الأنمي</a></li>
+            <li><a href="#" onclick="QudsiwoodApp.renderView('doc')">الوثائقيات</a></li>
+            <li><a href="#" onclick="QudsiwoodApp.renderView('pricing')">باقات VIP</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Info -->
+        <div>
+          <h4 class="footer-heading">معلومات وإرشاد</h4>
+          <ul class="footer-links">
+            <li><a href="#" onclick="QudsiwoodApp.renderView('about')">عن المنصة والمؤسس</a></li>
+            <li><a href="#" onclick="QudsiwoodApp.renderView('contact')">تواصل معنا</a></li>
+            <li><a href="#">سياسة الخصوصية Privacy</a></li>
+            <li><a href="#">حقوق النشر DMCA</a></li>
+            <li><a href="#">الشروط والأحكام</a></li>
+          </ul>
+        </div>
+
+        <!-- Founder Direct Contacts -->
+        <div>
+          <h4 class="footer-heading">بيانات التواصل الفاخرة</h4>
+          <ul class="footer-links">
+            <li><i class="fas fa-user-tie" style="color:var(--gold-primary);"></i> م. محمد شكري القدسي</li>
+            <li><i class="fas fa-envelope" style="color:var(--gold-primary);"></i> dyshmhmdshkryahmdbdallh@gmail.com</li>
+            <li><i class="fas fa-phone" style="color:var(--gold-primary);"></i> 738751363</li>
+            <li><i class="fab fa-whatsapp" style="color:var(--gold-primary);"></i> 776287754</li>
+            <li><i class="fab fa-instagram" style="color:var(--gold-primary);"></i> Eng_nox</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright Bottom Bar -->
+      <div class="footer-bottom">
+        <div data-i18n="rightsReserved">© 2026 Qudsiwood. جميع الحقوق محفوظة.</div>
+        <div data-i18n="developedBy" style="color: var(--gold-light);">
+          Developed with ❤️ by Eng. Mohammed Shukri Ahmed Abdullah Al-Qudsi.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AI Search Modal Dialog -->
+  <div class="search-modal" id="search-modal">
+    <div class="search-box-container">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 class="gold-gradient-text" style="font-weight:800; font-size:1.2rem;">
+          <i class="fas fa-brain"></i> محرك بحث الذكاء الاصطناعي AI Search
+        </h3>
+        <button class="icon-btn" onclick="QudsiwoodApp.closeSearch()"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="search-input-wrapper">
+        <i class="fas fa-search" style="color: var(--gold-primary); font-size: 1.2rem;"></i>
+        <input type="text" id="global-search-input" class="search-input" placeholder="ابحث عن فيلم، مسلسل، ممثل، أو مخرج..." oninput="QudsiwoodApp.handleSearchInput(this.value)">
+        <button class="icon-btn" title="البحث الصوتي" onclick="QudsiwoodAI.initVoiceSearch(val => { document.getElementById('global-search-input').value = val; QudsiwoodApp.handleSearchInput(val); })">
+          <i class="fas fa-microphone" style="color: var(--accent-red);"></i>
+        </button>
+      </div>
+
+      <div class="search-results-list" id="search-results-list"></div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/ai_engine.js"></script>
+  <script src="assets/js/player.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>

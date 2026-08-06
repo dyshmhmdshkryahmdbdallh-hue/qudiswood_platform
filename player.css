@@ -1,0 +1,186 @@
+/* ==========================================================================
+   QUDSIWOOD - CUSTOM VIDEO PLAYER & WATCH PAGE STYLES
+   ========================================================================== */
+
+.watch-page-container {
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+}
+
+.player-main-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(230, 200, 117, 0.15);
+  border: 1px solid var(--border-light);
+  margin-bottom: 2rem;
+}
+
+.custom-video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.player-overlay-controls {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 8, 11, 0.95) 0%, rgba(7,8,11,0.2) 40%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: 20;
+}
+.player-main-wrapper:hover .player-overlay-controls,
+.player-overlay-controls.paused {
+  opacity: 1;
+}
+
+.player-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.player-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.player-center-play {
+  align-self: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(230, 200, 117, 0.85);
+  color: #07080b;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 30px var(--gold-glow);
+  transition: transform var(--transition-bounce);
+}
+.player-center-play:hover {
+  transform: scale(1.15);
+  background: var(--gold-light);
+}
+
+.player-bottom-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Progress Slider */
+.player-progress-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.2);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  position: relative;
+}
+.player-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-primary), var(--gold-secondary));
+  border-radius: var(--radius-full);
+  width: 0%;
+  position: relative;
+}
+.player-progress-bar::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px var(--gold-primary);
+}
+
+.player-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.player-left-controls, .player-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.time-display {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.server-selector-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-card);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark);
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.server-chip {
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-dark);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.server-chip.active {
+  background: var(--gold-primary);
+  color: #07080b;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
+.episodes-drawer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark);
+  margin-bottom: 2rem;
+}
+
+.episode-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.episode-card:hover, .episode-card.active {
+  border-color: var(--gold-primary);
+  background: rgba(230, 200, 117, 0.15);
+  color: var(--gold-primary);
+}
